@@ -9,6 +9,7 @@ same test runs:
 
 Usage:
     python -m ml.evaluate --models mlp cnn mlp-sa_T1 mlp-sa_avg
+    python -m ml.evaluate --models hybrid --models-dir models_hybrid --out data/hybrid/comparison.csv
 """
 import argparse
 import glob
@@ -28,12 +29,17 @@ BINS = [(0, 1, "<1"), (1, 3, "1-3"), (3, 8.01, "3-8")]
 
 
 def load_ensemble(tag, models_dir):
-    """tag: 'mlp', 'cnn', 'mlp-sa_T1', or 'mlp-sa_avg' (file prefix written by train.py)."""
+    """tag: 'mlp', 'cnn', 'hybrid', 'mlp-sa_T1', or 'mlp-sa_avg' (file prefix written by train.py)."""
     members = []
     for p in sorted(glob.glob(os.path.join(models_dir, f"{tag}_seed*.pt"))):
         ck = torch.load(p, map_location="cpu", weights_only=False)  # checkpoint also stores normalization stats
         mt = ck["model_type"]
-        m = build(mt, d_in=ck["state"]["body.0.weight"].shape[1]) if mt == "mlp" else build(mt)
+        if mt == "mlp":
+            m = build(mt, d_in=ck["state"]["body.0.weight"].shape[1])
+        elif mt == "hybrid":
+            m = build(mt, d_in=ck["state"]["spec.0.weight"].shape[1])
+        else:
+            m = build(mt)
         m.load_state_dict(ck["state"])
         m.eval()
         members.append((m, ck["stats"]))
@@ -48,7 +54,7 @@ def ensemble_predict(members, data, idx, model_type, bs=512):
         with torch.no_grad():
             for i in range(0, len(idx), bs):
                 j = idx[i:i + bs]
-                x = torch.from_numpy(data["x_tab" if model_type == "mlp" else "x_bldg"][j])
+                x = torch.from_numpy(data["x_bldg" if model_type == "cnn" else "x_tab"][j])
                 rec = None if model_type == "mlp" else torch.from_numpy(data["rec"][j][:, None, :])
                 o = m(x, rec)
                 for k in out_all:
@@ -116,13 +122,13 @@ def main():
     # --- networks
     preds = {}
     labels = {"mlp": "Spectrum MLP", "cnn": "Record CNN", "mlp-sa_T1": "MLP on Sa(T1) only",
-              "mlp-sa_avg": "MLP on Sa_avg only"}
+              "mlp-sa_avg": "MLP on Sa_avg only", "hybrid": "Hybrid CNN + spectrum"}
     for tag in a.models:
         members = load_ensemble(tag, a.models_dir)
         if not members:
             print(f"no trained {tag} models found in {a.models_dir}; skipping")
             continue
-        mt = "cnn" if tag == "cnn" else "mlp"
+        mt = tag if tag in ("cnn", "hybrid") else "mlp"
         feats = tag.split("-", 1)[1] if "-" in tag else "spectrum"
         data, _ = load_data(a.data, feats)
         p = ensemble_predict(members, data, te, mt)
