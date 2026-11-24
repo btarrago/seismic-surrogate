@@ -69,7 +69,7 @@ def make_splits(events, test_events, val_frac=0.15, seed=0):
     rest = pd.Series(events[~is_test])
     counts = rest.value_counts()
     rng = np.random.default_rng(seed)
-    order = counts.index.to_numpy()
+    order = np.array(counts.index, copy=True)
     rng.shuffle(order)
     val_events, n = set(), 0
     for e in order:
