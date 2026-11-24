@@ -1,0 +1,20 @@
+# PEER NGA-West2 records: not for redistribution
+data/raw_records/
+
+# Large or rebuildable data
+data/records.pkl
+data/runs/
+data/arrays.npz
+data/*.parquet
+data/pred_*.npz
+models/
+*.pt
+
+# Local notes
+CLAUDE.md
+
+# Python / OS
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

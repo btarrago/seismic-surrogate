@@ -1,0 +1,13 @@
+12000 jobs, 2 workers
+1000/12000 done, 1.2 min elapsed, ~12.7 min left
+2000/12000 done, 2.2 min elapsed, ~11.1 min left
+3000/12000 done, 3.3 min elapsed, ~10.0 min left
+4000/12000 done, 4.4 min elapsed, ~8.8 min left
+5000/12000 done, 5.7 min elapsed, ~7.9 min left
+6000/12000 done, 6.8 min elapsed, ~6.8 min left
+7000/12000 done, 8.1 min elapsed, ~5.8 min left
+8000/12000 done, 9.3 min elapsed, ~4.7 min left
+9000/12000 done, 10.4 min elapsed, ~3.5 min left
+10000/12000 done, 11.6 min elapsed, ~2.3 min left
+11000/12000 done, 12.7 min elapsed, ~1.2 min left
+12000/12000 done, 14.1 min elapsed, ~0.0 min left
