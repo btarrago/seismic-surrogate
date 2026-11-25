@@ -21,3 +21,7 @@ __pycache__/
 *.log
 models_*/
 data/*/pred_*.npz
+
+# Unseen-building test set (rebuildable with sim.run_batch + ml.new_buildings)
+data/arrays_*.npz
+data/runs_*/

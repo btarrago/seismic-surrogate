@@ -12,6 +12,28 @@ python -m ml.analysis --fig-dir figures/poster     # write a second set somewher
 
 Parts: `table`, `building`, `calibration`, `collapse`, `residuals`, `importance`, `scatter`.
 
+**Two test sets** (`--dataset`):
+
+| `--dataset` | Test runs | Cloud baseline | Outputs |
+|---|---|---|---|
+| `main` (default) | the 80 training buildings under the 12 held-out earthquakes | per-building cloud | `figures/analysis/`, `data/analysis/` |
+| `newbldg` | 30 buildings simulated after training, under the same 12 earthquakes | pooled cloud (one regression across buildings) | `figures/analysis_newbldg/`, `data/analysis_newbldg/` |
+
+`newbldg` needs its predictions first:
+
+```bash
+python -m sim.run_batch --records data/records.pkl --n-buildings 30 --per-building 80 --seed 1 \
+    --start-id 1000 --test-events-from data/baseline_results_runs.parquet --out data/runs_newbldg --workers 2
+python -m ml.new_buildings
+python -m ml.analysis --dataset newbldg
+```
+
+The simulation takes about 15-40 min. Use `--workers 2` (more workers crashed on this Mac) and run it under
+`caffeinate -i` so sleep doesn't interrupt runs. Runs interrupted by sleep show `status == "timeout"`
+and should be re-run. `ml.new_buildings` itself takes about a minute and needs no retraining. Styling
+and `FIGURE_PREDICTORS` are shared; `_newbldg_predictors()` in the CONFIG section only changes file paths
+and renames "cloud" to "pooled cloud".
+
 Outputs:
 
 | Part | Figure (`figures/analysis/`) | Data (`data/analysis/`) |

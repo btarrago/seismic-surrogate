@@ -1,0 +1,114 @@
+predictor,panel,x,coverage
+Sa(T1) pooled cloud,nominal,0.1,0.10741301059001512
+Sa(T1) pooled cloud,nominal,0.14,0.14826021180030258
+Sa(T1) pooled cloud,nominal,0.18,0.1956631366616238
+Sa(T1) pooled cloud,nominal,0.22,0.2395360564800807
+Sa(T1) pooled cloud,nominal,0.26,0.27634896621280886
+Sa(T1) pooled cloud,nominal,0.30000000000000004,0.32829046898638425
+Sa(T1) pooled cloud,nominal,0.33999999999999997,0.37367624810892586
+Sa(T1) pooled cloud,nominal,0.38,0.42460917801311143
+Sa(T1) pooled cloud,nominal,0.42000000000000004,0.4745335350479072
+Sa(T1) pooled cloud,nominal,0.45999999999999996,0.5163893091275845
+Sa(T1) pooled cloud,nominal,0.5,0.5526979324256177
+Sa(T1) pooled cloud,nominal,0.54,0.594553706505295
+Sa(T1) pooled cloud,nominal,0.58,0.6348966212808875
+Sa(T1) pooled cloud,nominal,0.62,0.6666666666666666
+Sa(T1) pooled cloud,nominal,0.66,0.7100353000504287
+Sa(T1) pooled cloud,nominal,0.7,0.7443267776096822
+Sa(T1) pooled cloud,nominal,0.74,0.7811396873424105
+Sa(T1) pooled cloud,nominal,0.78,0.8199697428139183
+Sa(T1) pooled cloud,nominal,0.82,0.8456883509833586
+Sa(T1) pooled cloud,nominal,0.86,0.8729198184568835
+Sa(T1) pooled cloud,nominal,0.9,0.8976298537569339
+Sa(T1) pooled cloud,nominal,0.94,0.9324256177508825
+Sa(T1) pooled cloud,nominal,0.98,0.9682299546142209
+Spectrum MLP,nominal,0.1,0.09732728189611699
+Spectrum MLP,nominal,0.14,0.1280887544125063
+Spectrum MLP,nominal,0.18,0.16843166918809885
+Spectrum MLP,nominal,0.22,0.2102874432677761
+Spectrum MLP,nominal,0.26,0.2556732223903177
+Spectrum MLP,nominal,0.30000000000000004,0.2950075642965204
+Spectrum MLP,nominal,0.33999999999999997,0.3313161875945537
+Spectrum MLP,nominal,0.38,0.36359051941502774
+Spectrum MLP,nominal,0.42000000000000004,0.4069591527987897
+Spectrum MLP,nominal,0.45999999999999996,0.44528492183560264
+Spectrum MLP,nominal,0.5,0.47806354009077157
+Spectrum MLP,nominal,0.54,0.5229450327786183
+Spectrum MLP,nominal,0.58,0.5637922339889057
+Spectrum MLP,nominal,0.62,0.5975794251134644
+Spectrum MLP,nominal,0.66,0.6343923348461926
+Spectrum MLP,nominal,0.7,0.6646495209278871
+Spectrum MLP,nominal,0.74,0.7044881492687847
+Spectrum MLP,nominal,0.78,0.7448310640443772
+Spectrum MLP,nominal,0.82,0.7922339889056984
+Spectrum MLP,nominal,0.86,0.8280383257690368
+Spectrum MLP,nominal,0.9,0.8749369641956631
+Spectrum MLP,nominal,0.94,0.924357034795764
+Spectrum MLP,nominal,0.98,0.9662128088754413
+Record CNN,nominal,0.1,0.09934442763489662
+Record CNN,nominal,0.14,0.13666162380231972
+Record CNN,nominal,0.18,0.17700453857791226
+Record CNN,nominal,0.22,0.2188603126575895
+Record CNN,nominal,0.26,0.2617246596066566
+Record CNN,nominal,0.30000000000000004,0.3010590015128593
+Record CNN,nominal,0.33999999999999997,0.3434190620272315
+Record CNN,nominal,0.38,0.3832576903681291
+Record CNN,nominal,0.42000000000000004,0.42309631870902675
+Record CNN,nominal,0.45999999999999996,0.46142208774583965
+Record CNN,nominal,0.5,0.5032778618255169
+Record CNN,nominal,0.54,0.551185073121533
+Record CNN,nominal,0.58,0.5859808371154815
+Record CNN,nominal,0.62,0.6283408976298538
+Record CNN,nominal,0.66,0.6636409480584973
+Record CNN,nominal,0.7,0.7100353000504287
+Record CNN,nominal,0.74,0.7528996469994957
+Record CNN,nominal,0.78,0.7922339889056984
+Record CNN,nominal,0.82,0.8300554715078164
+Record CNN,nominal,0.86,0.8668683812405447
+Record CNN,nominal,0.9,0.9041855774079677
+Record CNN,nominal,0.94,0.9450327786182552
+Record CNN,nominal,0.98,0.9813414019162885
+Hybrid CNN + spectrum,nominal,0.1,0.10943015632879476
+Hybrid CNN + spectrum,nominal,0.14,0.15279878971255673
+Hybrid CNN + spectrum,nominal,0.18,0.20171457387796268
+Hybrid CNN + spectrum,nominal,0.22,0.23802319717599596
+Hybrid CNN + spectrum,nominal,0.26,0.2773575390821987
+Hybrid CNN + spectrum,nominal,0.30000000000000004,0.31820474029248613
+Hybrid CNN + spectrum,nominal,0.33999999999999997,0.3524962178517398
+Hybrid CNN + spectrum,nominal,0.38,0.3847705496722138
+Hybrid CNN + spectrum,nominal,0.42000000000000004,0.42259203227433184
+Hybrid CNN + spectrum,nominal,0.45999999999999996,0.4533535047907211
+Hybrid CNN + spectrum,nominal,0.5,0.48714069591527986
+Hybrid CNN + spectrum,nominal,0.54,0.5284921835602622
+Hybrid CNN + spectrum,nominal,0.58,0.573373676248109
+Hybrid CNN + spectrum,nominal,0.62,0.6036308623298033
+Hybrid CNN + spectrum,nominal,0.66,0.6439737771053958
+Hybrid CNN + spectrum,nominal,0.7,0.681290973272819
+Hybrid CNN + spectrum,nominal,0.74,0.7160867372667675
+Hybrid CNN + spectrum,nominal,0.78,0.7584467977811397
+Hybrid CNN + spectrum,nominal,0.82,0.8043368633383762
+Hybrid CNN + spectrum,nominal,0.86,0.8411497730711044
+Hybrid CNN + spectrum,nominal,0.9,0.8840141200201714
+Hybrid CNN + spectrum,nominal,0.94,0.9223398890569844
+Hybrid CNN + spectrum,nominal,0.98,0.9662128088754413
+Sa(T1) pooled cloud,intensity,<1,0.9406438631790744
+Sa(T1) pooled cloud,intensity,1-3,0.8727544910179641
+Sa(T1) pooled cloud,intensity,3-8,0.8161993769470405
+Spectrum MLP,intensity,<1,0.8983903420523138
+Spectrum MLP,intensity,1-3,0.8473053892215568
+Spectrum MLP,intensity,3-8,0.8598130841121495
+Record CNN,intensity,<1,0.903420523138833
+Record CNN,intensity,1-3,0.8982035928143712
+Record CNN,intensity,3-8,0.9190031152647975
+Hybrid CNN + spectrum,intensity,<1,0.89738430583501
+Hybrid CNN + spectrum,intensity,1-3,0.8517964071856288
+Hybrid CNN + spectrum,intensity,3-8,0.9096573208722741
+Spectrum MLP,story,lower,0.9171920975199663
+Spectrum MLP,story,middle,0.9434782608695652
+Spectrum MLP,story,upper,0.9270701975620008
+Record CNN,story,lower,0.9165615804960068
+Record CNN,story,middle,0.9393374741200828
+Record CNN,story,upper,0.9180327868852459
+Hybrid CNN + spectrum,story,lower,0.9253888188314418
+Hybrid CNN + spectrum,story,middle,0.9559006211180124
+Hybrid CNN + spectrum,story,upper,0.9274905422446406

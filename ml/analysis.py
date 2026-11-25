@@ -17,6 +17,7 @@ Usage:
     python -m ml.analysis
     python -m ml.analysis --parts table collapse
     python -m ml.analysis --boot 500          # faster bootstrap while iterating on figures
+    python -m ml.analysis --dataset newbldg   # unseen buildings (after running ml.new_buildings)
 
 Customize everything in the CONFIG section below (see docs/analysis_guide.md).
 """
@@ -71,6 +72,34 @@ PREDICTORS = [
 ]
 
 REFERENCE = "mlp"          # paired differences in the table are (predictor - REFERENCE)
+
+
+def _newbldg_predictors():
+    """Same predictors and styling, pointed at the unseen-building predictions from ml/new_buildings.py.
+    Per-building clouds cannot predict a new building, so the clouds become pooled clouds."""
+    out = []
+    for p in PREDICTORS:
+        q = dict(p)
+        if p["kind"] == "cloud":
+            q.update(kind="pooled", src=f"data/newbldg/pred_pooled_{p['src']}_test.npz",
+                     label=p["label"].replace("cloud", "pooled cloud"),
+                     tex=p["tex"].replace("cloud", "pooled cloud"))
+        else:
+            q["src"] = os.path.join("data/newbldg", os.path.basename(p["src"]))
+        out.append(q)
+    return out
+
+
+# Test sets the script can analyze (--dataset). "main": the 80 training buildings under held-out
+# earthquakes. "newbldg": new buildings (never trained on) under the same held-out earthquakes.
+DATASETS = dict(
+    main=dict(data="data/arrays.npz", predictors=lambda: PREDICTORS, fig_dir="figures/analysis",
+              tab_dir="data/analysis", subject="held-out earthquakes"),
+    newbldg=dict(data="data/arrays_newbldg.npz", predictors=_newbldg_predictors,
+                 fig_dir="figures/analysis_newbldg", tab_dir="data/analysis_newbldg",
+                 subject="unseen buildings under held-out earthquakes"),
+)
+SUBJECT = DATASETS["main"]["subject"]
 
 # Which predictors each figure shows (keys from PREDICTORS). Keep figures to <= 5 lines.
 FIGURE_PREDICTORS = dict(
@@ -138,9 +167,9 @@ def load():
 
     preds, base = {}, None
     for p in PREDICTORS:
-        if p["kind"] == "net":
+        if p["kind"] in ("net", "pooled"):
             if not os.path.exists(p["src"]):
-                warnings.warn(f"{p['src']} not found; '{p['key']}' left out (run ml.evaluate for it)")
+                warnings.warn(f"{p['src']} not found; '{p['key']}' left out (run ml.evaluate / ml.new_buildings)")
                 continue
             d = np.load(p["src"])
             assert (d["idx"] == te).all(), f"{p['src']} is not aligned with the test runs in {DATA}"
@@ -285,7 +314,7 @@ def write_latex_table(df, ref, n_events, n_runs, path):
         "% Needs \\usepackage{booktabs} in the preamble.",
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Dispersion of peak interstory drift on held-out earthquakes "
+        f"\\caption{{Dispersion of peak interstory drift on {SUBJECT} "
         f"({n_runs} non-collapse runs, {n_events} earthquakes). Brackets: 95\\% bootstrap intervals "
         "over test earthquakes."
         + (f" $\\Delta\\beta$: paired difference from the {ref_tex}." if ref else "")
@@ -498,7 +527,7 @@ def part_importance(runs, story, preds):
     if not members:
         print(f"  no {PERM['tag']} models in {PERM['models_dir']}; skipping importance")
         return
-    data, _ = load_data(DATA, "spectrum")
+    data, _ = load_data(DATA, "spectrum", stats=members[0][1])   # normalize exactly as in training
     periods = np.load(DATA)["periods"]
     n_p = len(periods)
     te = runs.index.values
@@ -598,14 +627,21 @@ PARTS = dict(table=part_table, building=part_building, calibration=part_calibrat
 
 
 def main():
-    global N_BOOT, FIG_DIR, TAB_DIR
+    global N_BOOT, FIG_DIR, TAB_DIR, DATA, PREDICTORS, P, SUBJECT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--parts", nargs="+", choices=list(PARTS), default=list(PARTS))
+    ap.add_argument("--dataset", choices=list(DATASETS), default="main")
     ap.add_argument("--boot", type=int, default=N_BOOT, help="bootstrap resamples")
-    ap.add_argument("--fig-dir", default=FIG_DIR)
-    ap.add_argument("--tab-dir", default=TAB_DIR)
+    ap.add_argument("--fig-dir", default=None, help="default depends on --dataset")
+    ap.add_argument("--tab-dir", default=None, help="default depends on --dataset")
     a = ap.parse_args()
-    N_BOOT, FIG_DIR, TAB_DIR = a.boot, a.fig_dir, a.tab_dir
+    ds = DATASETS[a.dataset]
+    DATA, SUBJECT = ds["data"], ds["subject"]
+    PREDICTORS = ds["predictors"]()
+    P = {p["key"]: p for p in PREDICTORS}
+    N_BOOT = a.boot
+    FIG_DIR = a.fig_dir or ds["fig_dir"]
+    TAB_DIR = a.tab_dir or ds["tab_dir"]
     os.makedirs(TAB_DIR, exist_ok=True)
     apply_style()
     runs, story, preds = load()

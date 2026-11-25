@@ -7,6 +7,10 @@ and redrawn with another record.
 
 Usage:
     python -m sim.run_batch --records data/records.pkl --n-buildings 80 --per-building 150 --out data/runs
+
+    # new, unseen buildings for the generalization test: different seed and ids, test-earthquake records only
+    python -m sim.run_batch --records data/records.pkl --n-buildings 30 --per-building 80 --seed 1 \
+        --start-id 1000 --test-events-from data/baseline_results_runs.parquet --out data/runs_newbldg
 """
 import argparse
 import os
@@ -97,10 +101,18 @@ def main():
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--chunk", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--start-id", type=int, default=0, help="first building id (keep ids unique across datasets)")
+    ap.add_argument("--test-events-from", default=None,
+                    help="baseline run table (parquet); if given, only records from its held-out test earthquakes are used")
     a = ap.parse_args()
 
     records = pickle.load(open(a.records, "rb"))
-    buildings = sample_buildings(a.n_buildings, seed=a.seed)
+    if a.test_events_from:
+        base = pd.read_parquet(a.test_events_from)
+        test_events = set(base.event[base.is_test])
+        records = {k: r for k, r in records.items() if r.get("event") in test_events}
+        print(f"using {len(records)} components from {len({r['event'] for r in records.values()})} test earthquakes")
+    buildings = sample_buildings(a.n_buildings, seed=a.seed, start_id=a.start_id)
     os.makedirs(a.out, exist_ok=True)
     pd.DataFrame([as_dict(b) for b in buildings]).to_csv(os.path.join(a.out, "buildings.csv"), index=False)
     jobs = plan_jobs(buildings, records, a.per_building, seed=a.seed)

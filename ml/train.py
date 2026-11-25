@@ -35,14 +35,16 @@ FEATURES = {
 }
 
 
-def load_data(path, features="spectrum"):
+def load_data(path, features="spectrum", stats=None):
+    """Load arrays and standardize them. stats=None computes the statistics from the training runs in
+    this file; pass a checkpoint's stats to standardize a different dataset exactly as in training."""
     d = np.load(path)
     x_tab = np.concatenate([d[k] for k in FEATURES[features]], axis=1).astype(np.float32)
     x_bldg = d["bldg"].astype(np.float32)                               # (N, 4)
     split = d["split"]
     tr = split == 0
     # standardization stats from training runs only
-    stats = dict(
+    stats = stats if stats is not None else dict(
         tab_mu=x_tab[tr].mean(0), tab_sd=x_tab[tr].std(0) + 1e-6,
         bldg_mu=x_bldg[tr].mean(0), bldg_sd=x_bldg[tr].std(0) + 1e-6,
         rec_sd=float(d["rec"][tr].std()),
