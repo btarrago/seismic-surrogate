@@ -1,0 +1,85 @@
+% Results tables for the CS230 final report.
+% Numbers come from data/analysis/results_table.csv (held-out earthquakes),
+% data/analysis_newbldg/results_table.csv (unseen buildings), and the 80-epoch CNN
+% (data/pred_cnn_test.npz, same bootstrap: 2000 resamples over test earthquakes, seed 0).
+%
+% Preamble needs:
+%   \usepackage{booktabs}
+%
+% Table 1 goes in the main text; Table 2 in the appendix.
+% Neither table needs adjustbox any more; booktabs is enough.
+
+% ---------------------------------------------------------------------------
+% TABLE 1 (main text)
+% ---------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\caption{Dispersion $\beta$ of $\ln$ peak interstory drift (non-collapse runs) on held-out
+earthquakes, for the 80 training buildings and for 30 unseen buildings. $\Delta\beta$: paired
+difference from the Spectrum MLP; $^{*}$95\% bootstrap interval over test earthquakes excludes zero
+(intervals in Table~\ref{tab:results-detail}). Cov.: fraction of runs inside the predicted 90\%
+interval. AUC: collapse classification. Clouds are per-building (left) and pooled (right).}
+\label{tab:results}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l cccc cccc}
+\toprule
+ & \multicolumn{4}{c}{Held-out earthquakes} & \multicolumn{4}{c}{Unseen buildings} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Predictor & $\beta$ & $\Delta\beta$ & Cov. & AUC & $\beta$ & $\Delta\beta$ & Cov. & AUC \\
+\midrule
+$S_a(T_1)$ cloud             & 0.360 & $+0.096^{*}$ & 0.89 & 0.947 & 0.352 & $+0.089^{*}$ & 0.90 & 0.978 \\
+$S_{a,\mathrm{avg}}$ cloud   & 0.364 & $+0.100^{*}$ & 0.90 & 0.948 & 0.357 & $+0.094^{*}$ & 0.91 & 0.978 \\
+MLP, $S_a(T_1)$ only         & 0.355 & $+0.091^{*}$ & 0.92 & 0.977 & 0.341 & $+0.079^{*}$ & 0.92 & 0.978 \\
+MLP, $S_{a,\mathrm{avg}}$ only & 0.352 & $+0.087^{*}$ & 0.91 & 0.977 & 0.334 & $+0.072^{*}$ & 0.92 & 0.978 \\
+\midrule
+Spectrum MLP                 & 0.264 & --           & 0.89 & 0.989 & 0.263 & --           & 0.87 & 0.989 \\
+Record CNN (80 ep.)          & 0.292 & $+0.028^{*}$ & 0.91 & 0.986 & --    & --           & --   & --    \\
+Record CNN (200 ep.)         & 0.279 & $+0.014^{*}$ & 0.91 & 0.988 & 0.283 & $+0.020^{*}$ & 0.90 & 0.987 \\
+Hybrid                       & \textbf{0.261} & $-0.004$ & 0.89 & \textbf{0.990} & \textbf{0.258} & $-0.005^{*}$ & 0.88 & 0.989 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% TABLE 2 (appendix): Delta-beta intervals, intensity bins, Brier score
+% ---------------------------------------------------------------------------
+\begin{table}[h]
+\centering
+\caption{Detailed results. $\Delta\beta$: paired difference from the Spectrum MLP with 95\% bootstrap
+interval over test earthquakes. Intensity bins use $R = S_a(T_1)/S_{a,y}$: elastic ($R<1$), moderately
+($1$--$3$) and strongly ($3$--$8$) nonlinear. Brier: mean squared error of the predicted collapse
+probability (lower is better). Clouds are per-building in (a) and pooled in (b).}
+\label{tab:results-detail}
+\small
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l c c ccc c}
+\toprule
+ & & & \multicolumn{3}{c}{$\beta$ by intensity $R$} & \\
+\cmidrule(lr){4-6}
+Predictor & $\beta$ & $\Delta\beta$ [95\% CI] & $<1$ & $1$--$3$ & $3$--$8$ & Brier \\
+\midrule
+\multicolumn{7}{l}{\emph{(a) Held-out earthquakes, 80 training buildings (1925 runs)}} \\
+\addlinespace[2pt]
+$S_a(T_1)$ cloud               & 0.360 & $+0.096$ [$+0.060$, $+0.128$] & 0.337 & 0.366 & 0.399 & 0.076 \\
+$S_{a,\mathrm{avg}}$ cloud     & 0.364 & $+0.100$ [$+0.081$, $+0.114$] & 0.321 & 0.382 & 0.377 & 0.074 \\
+MLP, $S_a(T_1)$ only           & 0.355 & $+0.091$ [$+0.052$, $+0.127$] & 0.333 & 0.364 & 0.382 & 0.050 \\
+MLP, $S_{a,\mathrm{avg}}$ only & 0.352 & $+0.087$ [$+0.067$, $+0.103$] & 0.280 & 0.401 & 0.370 & 0.049 \\
+Spectrum MLP                   & 0.264 & --                            & 0.211 & 0.317 & 0.264 & 0.035 \\
+Record CNN (80 ep.)            & 0.292 & $+0.028$ [$+0.021$, $+0.037$] & 0.247 & 0.334 & 0.300 & 0.039 \\
+Record CNN (200 ep.)           & 0.279 & $+0.014$ [$+0.006$, $+0.024$] & 0.230 & 0.321 & 0.289 & 0.036 \\
+Hybrid                         & 0.261 & $-0.004$ [$-0.007$, $+0.001$] & 0.208 & 0.312 & 0.257 & 0.033 \\
+\midrule
+\multicolumn{7}{l}{\emph{(b) Unseen buildings, held-out earthquakes, 30 buildings (1983 runs)}} \\
+\addlinespace[2pt]
+$S_a(T_1)$ cloud               & 0.352 & $+0.089$ [$+0.064$, $+0.105$] & 0.304 & 0.380 & 0.413 & 0.045 \\
+$S_{a,\mathrm{avg}}$ cloud     & 0.357 & $+0.094$ [$+0.068$, $+0.105$] & 0.311 & 0.372 & 0.400 & 0.044 \\
+MLP, $S_a(T_1)$ only           & 0.341 & $+0.079$ [$+0.051$, $+0.098$] & 0.297 & 0.366 & 0.406 & 0.045 \\
+MLP, $S_{a,\mathrm{avg}}$ only & 0.334 & $+0.072$ [$+0.050$, $+0.082$] & 0.267 & 0.373 & 0.385 & 0.043 \\
+Spectrum MLP                   & 0.263 & --                            & 0.207 & 0.305 & 0.307 & 0.033 \\
+Record CNN (200 ep.)           & 0.283 & $+0.020$ [$+0.010$, $+0.026$] & 0.232 & 0.326 & 0.310 & 0.034 \\
+Hybrid                         & 0.258 & $-0.005$ [$-0.010$, $-0.001$] & 0.202 & 0.305 & 0.288 & 0.033 \\
+\bottomrule
+\end{tabular}
+\end{table}
